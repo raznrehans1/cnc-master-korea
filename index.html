@@ -1,205 +1,28 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>CNC MASTER</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
-header{padding:22px 18px;background:#172438;border-bottom:1px solid #334155}
-header h1{margin:0;color:#38bdf8;font-size:27px}
-header p{margin:7px 0 0;color:#94a3b8;font-size:13px}
-nav{display:flex;gap:8px;padding:12px;overflow:auto;background:#172438}
-nav button{flex:1;min-width:90px;padding:12px 8px;border:0;border-radius:9px;background:#26364c;color:white;font-weight:bold}
-nav button.active{background:#0284c7}
-main{padding:16px;max-width:650px;margin:auto}
-.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:17px;margin-bottom:15px}
-h2{font-size:19px;margin:0 0 15px}
-h3{font-size:15px;color:#38bdf8}
-label{display:block;color:#cbd5e1;font-size:13px;margin:12px 0 6px}
-input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #475569;background:#0f172a;color:white;font-size:16px}
-.action{width:100%;padding:14px;border:0;border-radius:9px;background:#0284c7;color:white;font-size:16px;font-weight:bold;margin-top:15px}
-.result{margin-top:14px;padding:14px;border-radius:10px;background:#0f354b;color:#7dd3fc;line-height:1.8}
-.item{padding:12px 0;border-bottom:1px solid #334155}
-.item:last-child{border:0}
-.item strong{color:#38bdf8}
-.small{font-size:12px;color:#94a3b8}
-.hidden{display:none}
-footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
-</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101e23"><meta name="description" content="Offline CNC workshop calculators, programming reference and job notes.">
+<title>CNC MASTER | Workshop toolkit</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-
-<header>
-<h1>⚙ CNC MASTER</h1>
-<p>Machining calculators • G-code reference • Workshop tools</p>
-</header>
-
-<nav>
-<button class="active" onclick="showTab('home',this)">Home</button>
-<button onclick="showTab('calculator',this)">Calculator</button>
-<button onclick="showTab('gcode',this)">G-code</button>
-</nav>
-
+<header class="app-header"><div class="brand"><div class="brand-mark" aria-hidden="true">CM<span></span></div><div><strong>CNC MASTER</strong><small data-i="tagline">Workshop toolkit</small></div></div><label class="language"><span class="sr-only">Language</span><select id="language" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ne">नेपाली</option></select></label></header>
 <main>
-<section id="home">
-<div class="card">
-<h2>Welcome to CNC MASTER</h2>
-<p>Your machining assistant for CNC milling and turning.</p>
-<h3>Available tools</h3>
-<div class="item">⚙ <strong>Milling calculator</strong><br><span class="small">RPM and feed rate calculations</span></div>
-<div class="item">🔩 <strong>Turning calculator</strong><br><span class="small">Spindle speed and feed calculations</span></div>
-<div class="item">📘 <strong>G-code reference</strong><br><span class="small">Common CNC programming codes</span></div>
-</div>
-<div class="card">
-<h2>Machine support</h2>
-<p>✓ CNC Milling / VMC</p>
-<p>✓ CNC Lathe / Turning</p>
-<p class="small">More tools and machine controls will be added in future versions.</p>
-</div>
-</section>
-
-<section id="calculator" class="hidden">
-<div class="card">
-<h2>Machining Calculator</h2>
-
-<label>Machine type</label>
-<select id="machine" onchange="updateCalculator()">
-<option value="mill">CNC Milling / VMC</option>
-<option value="lathe">CNC Lathe / Turning</option>
-</select>
-
-<label>Cutting speed Vc (m/min)</label>
-<input id="speed" type="number" value="150" min="0">
-
-<label>Tool diameter D (mm)</label>
-<input id="diameter" type="number" value="10" min="0">
-
-<label>Feed per tooth fz (mm/tooth)</label>
-<input id="fz" type="number" value="0.05" min="0">
-
-<div id="teethBox">
-<label>Number of teeth</label>
-<input id="teeth" type="number" value="4" min="1">
-</div>
-
-<button class="action" onclick="calculate()">Calculate RPM and Feed</button>
-<div id="result" class="result hidden"></div>
-</div>
-<div class="card">
-<h3>Formula</h3>
-<p>RPM = (1000 × Vc) ÷ (π × D)</p>
-<p>Mill feed = RPM × teeth × feed per tooth</p>
-<p>Lathe feed = RPM × feed per revolution</p>
-<p class="small">Use suitable cutting data for your tool, material, machine and setup. Always verify before machining.</p>
-</div>
-</section>
-
-<section id="gcode" class="hidden">
-<div class="card">
-<h2>G-code Reference</h2>
-<input id="search" placeholder="Search code or function..." oninput="searchCodes()">
-<div id="codeList"></div>
-</div>
-</section>
+<section class="page active" id="home"><div class="hero"><div class="hero-copy"><p class="eyebrow" data-i="workshop">YOUR WORKSHOP</p><h1 data-i="hero">Precision starts here.</h1><p data-i="intro">Calculate, reference and record your machining work in one place.</p><button class="primary" data-go="calc" data-i="start">Open calculators →</button></div><div class="hero-graphic" aria-hidden="true"><div class="dial"><span class="dial-inner">RPM</span><div class="needle"></div></div><div class="ruler"></div></div></div>
+<div class="status-row"><span id="connection" role="status">Online</span><span data-i="local">Notes stay on this device</span></div>
+<h2 data-i="tools">Workshop tools</h2><div class="tool-grid">
+<button class="tool-card" data-go="calc" data-tool="milling"><span class="tool-icon">↻</span><strong data-i="milling">Milling / VMC</strong><small data-i="millingSub">Spindle speed and table feed</small><span class="arrow">↗</span></button>
+<button class="tool-card" data-go="calc" data-tool="turning"><span class="tool-icon">◎</span><strong data-i="turning">Lathe / Turning</strong><small data-i="turningSub">RPM and feed per revolution</small><span class="arrow">↗</span></button>
+<button class="tool-card" data-go="calc" data-tool="drilling"><span class="tool-icon">↓</span><strong data-i="drilling">Drilling</strong><small data-i="drillingSub">Speed, feed and cutting time</small><span class="arrow">↗</span></button>
+<button class="tool-card" data-go="calc" data-tool="tapping"><span class="tool-icon">≋</span><strong data-i="tapping">Tapping</strong><small data-i="tappingSub">Pitch and feed calculation</small><span class="arrow">↗</span></button>
+<button class="tool-card" data-go="reference"><span class="tool-icon">G</span><strong data-i="ref">Code reference</strong><small data-i="refSub">Search common CNC codes</small><span class="arrow">↗</span></button>
+<button class="tool-card" data-go="notes"><span class="tool-icon">▤</span><strong data-i="notes">Workshop notes</strong><small data-i="notesSub">Jobs, alarms and observations</small><span class="arrow">↗</span></button></div>
+<section class="machine-strip"><h2 data-i="machine">Machine / control</h2><label for="machine" data-i="selectMachine">My control</label><select id="machine"><option>FANUC 0i-MF / VMC</option><option>FANUC 0i-TF / Lathe</option><option>FANUC 0i-TD / Lathe</option><option>Hyundai WIA / FANUC</option><option>Muratec</option><option>Other / Unknown</option></select><p data-i="machineHelp">Used to label notes only. Always check your exact machine manual.</p></section></section>
+<section class="page" id="calc"><div class="section-head"><div><p class="eyebrow" data-i="calculator">CALCULATORS</p><h1 data-i="calcTitle">Machining calculations</h1></div></div><div id="tool-tabs" class="tabs" aria-label="Calculator types"></div><div class="calc-layout"><div class="panel"><h2 id="calc-name"></h2><form id="calc-form"><div id="calc-fields" class="field-grid"></div><button class="primary" data-i="calculate" type="submit">Calculate</button></form></div><div class="panel result-panel" id="result" aria-live="polite"><p data-i="resultEmpty">Enter your own tool and machine values to calculate.</p></div></div><aside class="notice" data-i="safe">Calculations are mathematical estimates, not recommended machine settings. Verify tool, workholding and machine limits with your approved procedure before operating.</aside><section class="panel source"><h3 data-i="sources">Formula reference</h3><a href="https://cdn.sandvik.coromant.com/files/sitecollectiondocuments/services/metal-cutting-e-learning/formulas-and-definitions/formulas-and-definitions-for-milling-metric-enu.pdf" target="_blank" rel="noopener">Sandvik Coromant — metric machining formulas ↗</a></section></section>
+<section class="page" id="reference"><div class="section-head"><div><p class="eyebrow" data-i="ref">Code reference</p><h1 data-i="refTitle">Programming reference</h1></div></div><div class="panel"><label for="scope" data-i="context">Machine context</label><select id="scope"><option value="all" data-i="all">General overview</option><option value="mill" data-i="milling">Milling / VMC</option><option value="lathe" data-i="turning">Lathe / Turning</option></select><label for="search" data-i="search">Search code or description</label><input id="search" type="search" placeholder="G83, feed, coolant" autocomplete="off"></div><aside class="notice" data-i="refWarning">Codes vary by control, G-code system and machine builder. This is an educational reference, not an executable program or an exact FANUC manual. Never infer a lathe command from a milling entry.</aside><div id="code-count" class="muted"></div><div id="code-list" class="code-grid"></div><section class="panel source"><h3 data-i="manuals">Manuals and technical support</h3><a href="https://www.fanucamerica.com/support/myportal" target="_blank" rel="noopener">FANUC MyPortal — machine-specific documentation ↗</a><a href="https://www.fanucamerica.com/support/cnc/technical-support" target="_blank" rel="noopener">FANUC CNC support ↗</a></section></section>
+<section class="page" id="notes"><div class="section-head"><div><p class="eyebrow" data-i="workshop">YOUR WORKSHOP</p><h1 data-i="notes">Workshop notes</h1></div><button id="export" class="secondary" data-i="export">Export JSON</button></div><section class="panel"><h2 data-i="newNote">New job or alarm record</h2><form id="note-form"><div class="field-grid"><label><span data-i="type">Record type</span><select id="note-type"><option value="Job" data-i="job">Job</option><option value="Alarm" data-i="alarm">Alarm</option><option value="Maintenance" data-i="maintenance">Maintenance</option></select></label><label><span data-i="title">Title / alarm number</span><input id="note-title" required maxlength="120" placeholder="e.g. AL-43"></label></div><label><span data-i="details">Observations / notes</span><textarea id="note-body" rows="4" required maxlength="6000"></textarea></label><button class="primary" type="submit" data-i="saveNote">Save on this device</button> <button id="cancel-edit" class="secondary" type="button" data-i="cancel" hidden>Cancel edit</button></form><p id="note-status" class="muted" role="status"></p></section><div class="section-head"><h2 data-i="saved">Saved records</h2><span id="note-count" class="muted"></span></div><input id="note-search" type="search" aria-label="Search saved notes" placeholder="Search notes…"><div id="note-list"></div><section class="panel source"><p data-i="backup">Notes are stored in your browser; export a backup before clearing browser data.</p><a href="./CNC-Master.html" data-i="legacy">Open legacy workshop version ↗</a></section></section>
 </main>
-
-<footer>CNC MASTER • Version 1.0 • Educational machining reference</footer>
-
-<script>
-const codes=[
-["G00","Rapid positioning"],
-["G01","Linear interpolation"],
-["G02","Circular interpolation clockwise"],
-["G03","Circular interpolation counterclockwise"],
-["G04","Dwell"],
-["G17","XY plane selection"],
-["G18","XZ plane selection"],
-["G19","YZ plane selection"],
-["G20","Inch programming"],
-["G21","Metric programming"],
-["G28","Return to machine reference position"],
-["G40","Cutter compensation cancel"],
-["G41","Cutter compensation left"],
-["G42","Cutter compensation right"],
-["G43","Tool length compensation positive"],
-["G49","Tool length compensation cancel"],
-["G54","Work coordinate system 1"],
-["G55","Work coordinate system 2"],
-["G56","Work coordinate system 3"],
-["G81","Drilling cycle"],
-["G82","Drilling cycle with dwell"],
-["G83","Peck drilling cycle"],
-["G84","Tapping cycle"],
-["G90","Absolute programming"],
-["G91","Incremental programming"],
-["G94","Feed per minute"],
-["G95","Feed per revolution"],
-["M00","Program stop"],
-["M01","Optional stop"],
-["M03","Spindle clockwise"],
-["M04","Spindle counterclockwise"],
-["M05","Spindle stop"],
-["M06","Tool change"],
-["M08","Coolant on"],
-["M09","Coolant off"],
-["M30","Program end and reset"],
-["T","Tool selection"],
-["S","Spindle speed command"],
-["F","Feed rate command"]
-];
-
-function showTab(id,button){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-}
-
-function updateCalculator(){
-const lathe=document.getElementById("machine").value==="lathe";
-document.getElementById("teethBox").classList.toggle("hidden",lathe);
-document.getElementById("fz").previousElementSibling.textContent=
-lathe?"Feed per revolution f (mm/rev)":"Feed per tooth fz (mm/tooth)";
-}
-
-function calculate(){
-const vc=Number(document.getElementById("speed").value);
-const d=Number(document.getElementById("diameter").value);
-const fz=Number(document.getElementById("fz").value);
-const lathe=document.getElementById("machine").value==="lathe";
-const teeth=Number(document.getElementById("teeth").value);
-
-if(vc<=0||d<=0||fz<=0||(!lathe&&teeth<=0)){
-alert("Please enter valid positive values.");
-return;
-}
-
-const rpm=(1000*vc)/(Math.PI*d);
-const feed=lathe?rpm*fz:rpm*teeth*fz;
-const result=document.getElementById("result");
-result.innerHTML=
-"<strong>Calculated results</strong><br>"+
-"Spindle speed: <strong>"+Math.round(rpm)+" RPM</strong><br>"+
-"Feed rate: <strong>"+Math.round(feed)+" mm/min</strong>";
-result.classList.remove("hidden");
-}
-
-function renderCodes(list){
-document.getElementById("codeList").innerHTML=list.map(c=>
-'<div class="item"><strong>'+c[0]+'</strong><br>'+c[1]+'</div>'
-).join("")||"<p>No matching code found.</p>";
-}
-
-function searchCodes(){
-const q=document.getElementById("search").value.toLowerCase();
-renderCodes(codes.filter(c=>c.join(" ").toLowerCase().includes(q)));
-}
-renderCodes(codes);
-</script>
-</body>
-</html>
-
+<nav class="bottom-nav" aria-label="Main navigation"><button data-go="home" class="active"><span>⌂</span><b data-i="home">Home</b></button><button data-go="calc"><span>∑</span><b data-i="calc">Calculate</b></button><button data-go="reference"><span>G</span><b data-i="refShort">Codes</b></button><button data-go="notes"><span>▤</span><b data-i="notesShort">Notes</b></button></nav>
+<noscript><p>JavaScript must be enabled for this local calculator.</p></noscript><script type="module" src="./app.mjs"></script>
+</body></html>
